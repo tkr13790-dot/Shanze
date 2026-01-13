@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>おすすめヘアスタイル | cut in Shanze</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=M+PLUS+1p:wght@400;500;700&family=Yeseva+One&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-primary: #d96a3a;
+            --color-dark: #2a1f1a;
+            --color-accent: #f2d6b1;
+            --color-white: #ffffff;
+            --color-bg: #f5e8d6;
+
+            --font-jp: 'M PLUS 1p', sans-serif;
+            --font-en-script: 'Yeseva One', serif;
+            --font-en-bold: 'Cinzel', serif;
+            --font-logo: 'Cinzel Decorative', serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-jp);
+            background-color: var(--color-bg);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(42, 31, 26, 0.92);
+            color: var(--color-white);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-family: var(--font-logo);
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            color: #fdf7ef;
+        }
+
+        .logo span {
+            color: var(--color-primary);
+            font-family: var(--font-en-script);
+            font-size: 1rem;
+            margin-right: 8px;
+            font-style: italic;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.08em;
+        }
+
+        nav a.current {
+            color: var(--color-primary);
+        }
+
+        .hero {
+            height: 70vh;
+            min-height: 480px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            padding: 0 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(rgba(42, 31, 26, 0.72), rgba(42, 31, 26, 0.9)),
+                url('店内写真.png');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .hero-title {
+            font-family: var(--font-en-bold);
+            font-size: 3.4rem;
+            letter-spacing: 0.08em;
+            text-shadow: 0 10px 20px rgba(0,0,0,0.45);
+        }
+
+        .hero-sub {
+            font-family: var(--font-en-script);
+            font-size: 1.6rem;
+            color: #f1d4ae;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-en-bold);
+            font-size: 2.6rem;
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--color-primary);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #6d5f54;
+            font-size: 0.9rem;
+        }
+
+        .style-section {
+            background: linear-gradient(180deg, #f7efe5 0%, #ead3bb 100%);
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .style-card {
+            background: var(--color-white);
+            border: 2px solid #e3c9a7;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 16px 30px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .style-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px rgba(0,0,0,0.18);
+        }
+
+        .style-photo {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 12px, rgba(0,0,0,0.08) 12px 24px);
+            mix-blend-mode: overlay;
+        }
+
+        .style-1 { background: linear-gradient(135deg, #c07b4e, #6b3c2a); }
+        .style-2 { background: linear-gradient(135deg, #b65f3a, #2a1f1a); }
+        .style-3 { background: linear-gradient(135deg, #f0c092, #c46a3a); }
+        .style-4 { background: linear-gradient(135deg, #9b5a3c, #3a2a22); }
+        .style-5 { background: linear-gradient(135deg, #d19166, #7a4431); }
+        .style-6 { background: linear-gradient(135deg, #e2b080, #a45935); }
+
+        .style-body {
+            padding: 1.6rem;
+        }
+
+        .style-tag {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+        }
+
+        .style-name {
+            font-size: 1.3rem;
+            margin: 0.8rem 0 0.4rem;
+            color: var(--color-dark);
+        }
+
+        .style-desc {
+            font-size: 0.9rem;
+            color: #4b3d35;
+        }
+
+        .cta {
+            max-width: 1000px;
+            margin: 4rem auto 0;
+            padding: 2.5rem;
+            background: #2a1f1a;
+            color: var(--color-white);
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .cta h3 {
+            font-family: var(--font-en-bold);
+            font-size: 1.8rem;
+        }
+
+        .cta a {
+            background: var(--color-primary);
+            color: var(--color-white);
+            text-decoration: none;
+            padding: 0.9rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        footer {
+            background: #1a1512;
+            color: #666;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            border-top: 3px solid var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.6rem;
+            }
+
+            .cta {
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span>Barber shop</span>cut in Shanze
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html#about">ABOUT</a></li>
+                <li><a href="index.html#menu">MENU</a></li>
+                <li><a href="index.html#staff">STAFF</a></li>
+                <li><a href="hairstyles.html" class="current">STYLE</a></li>
+                <li><a href="index.html#info">INFO</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div>
+            <span class="hero-sub">Recommended Styles</span>
+            <h1 class="hero-title">おすすめヘアスタイル</h1>
+        </div>
+    </section>
+
+    <section class="style-section" id="styles">
+        <h2 class="section-title">STYLE PICKS</h2>
+        <p class="section-subtitle">シャンゼのおすすめスタイルを厳選</p>
+
+        <div class="style-grid">
+            <article class="style-card">
+                <div class="style-photo style-1"></div>
+                <div class="style-body">
+                    <span class="style-tag">Fade</span>
+                    <h3 class="style-name">クラシック・スキンフェード</h3>
+                    <p class="style-desc">シャープなラインと清潔感を両立。ビジネスにも映える王道フェード。</p>
+                </div>
+            </article>
+
+            <article class="style-card">
+                <div class="style-photo style-2"></div>
+                <div class="style-body">
+                    <span class="style-tag">Barber</span>
+                    <h3 class="style-name">バーバー・ポンパドール</h3>
+                    <p class="style-desc">トップに高さを出して立体感を演出。大人の男らしさを引き出します。</p>
+                </div>
+            </article>
+
+            <article class="style-card">
+                <div class="style-photo style-3"></div>
+                <div class="style-body">
+                    <span class="style-tag">Short</span>
+                    <h3 class="style-name">ナチュラル・ショート</h3>
+                    <p class="style-desc">柔らかな毛流れで爽やかに。朝のセットも簡単です。</p>
+                </div>
+            </article>
+
+            <article class="style-card">
+                <div class="style-photo style-4"></div>
+                <div class="style-body">
+                    <span class="style-tag">Perm</span>
+                    <h3 class="style-name">ニュアンス・パーマ</h3>
+                    <p class="style-desc">動きのあるカールで雰囲気をチェンジ。イベントにもおすすめ。</p>
+                </div>
+            </article>
+
+            <article class="style-card">
+                <div class="style-photo style-5"></div>
+                <div class="style-body">
+                    <span class="style-tag">Classic</span>
+                    <h3 class="style-name">クラシック・サイドパート</h3>
+                    <p class="style-desc">分け目を活かした端正なスタイル。スーツに相性抜群。</p>
+                </div>
+            </article>
+
+            <article class="style-card">
+                <div class="style-photo style-6"></div>
+                <div class="style-body">
+                    <span class="style-tag">Trend</span>
+                    <h3 class="style-name">シャドウ・フェード</h3>
+                    <p class="style-desc">グラデーションを自然に。柔らかい印象で初めての方にも。</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="cta">
+            <div>
+                <h3>スタイル相談もお気軽に</h3>
+                <p>髪質・クセ・ライフスタイルに合わせてご提案します。</p>
+            </div>
+            <a href="https://beauty.rakuten.co.jp/s8000037187/" target="_blank" rel="noopener">ネット予約はこちら</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2005 Cut in Shanze. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

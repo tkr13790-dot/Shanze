@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cut in Shanze | Since 2005</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600;700&family=M+PLUS+1p:wght@400;500;700&family=Yeseva+One&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* * 🎨 THEME COLORS & CONFIG (看板の色味から抽出)
+         */
+        :root {
+            /* 看板のオレンジ */
+            --color-primary: #d96a3a;
+            /* 深いブラウン */
+            --color-dark: #2a1f1a;
+            /* 明るいベージュ */
+            --color-accent: #f2d6b1;
+            /* テキストの白 */
+            --color-white: #ffffff;
+            /* 背景のウォームベージュ */
+            --color-bg: #f5e8d6;
+            
+            --font-jp: 'M PLUS 1p', sans-serif;
+            --font-en-script: 'Yeseva One', serif;
+            --font-en-bold: 'Cinzel', serif;
+            --font-logo: 'Cinzel Decorative', serif;
+            --color-shadow: rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-jp);
+            background-color: var(--color-bg);
+            background-image:
+                linear-gradient(120deg, rgba(217, 106, 58, 0.25) 0%, rgba(242, 214, 177, 0.2) 20%, rgba(44, 33, 27, 0.05) 60%),
+                repeating-linear-gradient(115deg, #e5b27a 0px, #e5b27a 22px, #c8814b 22px, #c8814b 44px),
+                linear-gradient(180deg, #f8ede0 0%, #f2e1cd 100%);
+            color: var(--color-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* * 💈 LOADER (サインポールの回転)
+         */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--color-dark);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+
+        .barber-pole {
+            width: 40px;
+            height: 120px;
+            background: repeating-linear-gradient(
+                45deg,
+                #ffffff,
+                #ffffff 10px,
+                #c0392b 10px,
+                #c0392b 20px,
+                #ffffff 20px,
+                #ffffff 30px,
+                #2980b9 30px,
+                #2980b9 40px
+            );
+            background-size: 200% 200%;
+            border-radius: 20px;
+            border: 4px solid var(--color-white);
+            box-shadow: 0 0 20px rgba(217, 106, 58, 0.35);
+            animation: spinPole 2s linear infinite;
+        }
+
+        .loader-text {
+            margin-top: 20px;
+            color: var(--color-white);
+            font-family: var(--font-en-bold);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+        }
+
+        @keyframes spinPole {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* * 📐 STRIPE BACKGROUND (看板の背景パターン再現)
+         */
+        .stripe-bg {
+            background: repeating-linear-gradient(
+                120deg,
+                #3a2a22,
+                #3a2a22 28px,
+                #2a1f1a 28px,
+                #2a1f1a 56px
+            );
+        }
+
+        .orange-stripe-bg {
+            background: repeating-linear-gradient(
+                115deg,
+                var(--color-primary),
+                var(--color-primary) 18px,
+                #b6552f 18px,
+                #b6552f 36px
+            );
+        }
+
+        /* * HEADER
+         */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s;
+            color: var(--color-white);
+        }
+
+        header.scrolled {
+            background: rgba(42, 31, 26, 0.95);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            padding: 0.8rem 2rem;
+        }
+
+        .logo {
+            font-family: var(--font-logo);
+            font-size: 1.8rem;
+            letter-spacing: 0.08em;
+            color: #fdf7ef;
+            text-shadow:
+                1px 1px 0 #2a1f1a,
+                0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo span {
+            color: var(--color-primary);
+            font-family: var(--font-en-script);
+            font-size: 1.2rem;
+            margin-right: 10px;
+            font-style: italic;
+            text-shadow: 1px 1px 0 #2a1f1a;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* * HERO SECTION
+         */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--color-white);
+            overflow: hidden;
+        }
+
+        /* 背景画像の設定（グラデーションで看板の雰囲気を再現） */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* 実際の写真があればurl()に入れ替えてください */
+            background:
+                linear-gradient(rgba(42, 31, 26, 0.75), rgba(42, 31, 26, 0.88)),
+                radial-gradient(1000px 500px at 50% 20%, rgba(217, 106, 58, 0.12), transparent 60%),
+                url('店内写真.png'); 
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        /* 看板のグラフィック的要素（オレンジの波線） */
+        .hero-decoration {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(180deg, rgba(217, 106, 58, 0.9), rgba(42, 31, 26, 0.95));
+            transform: skewY(-3deg);
+            z-index: 1;
+            box-shadow: 0 -10px 0 rgba(255,255,255,0.08);
+        }
+
+        .hero-content {
+            z-index: 2;
+            padding: 20px;
+            border: 2px solid rgba(255,255,255,0.8);
+            padding: 3rem;
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(5px);
+            border-radius: 6px; 
+            box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeUp 1s ease forwards 0.5s, floatHero 7s ease-in-out infinite 1.8s;
+        }
+
+        .hero-sub {
+            font-family: var(--font-en-script);
+            font-size: 2rem;
+            color: #f1d4ae;
+            display: block;
+            margin-bottom: 0.5rem;
+            text-shadow: 1px 1px 0 #2a1f1a;
+        }
+
+        .hero-title {
+            font-family: var(--font-logo);
+            font-size: clamp(3rem, 8vw, 5rem);
+            line-height: 1;
+            margin-bottom: 1rem;
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            text-shadow:
+                3px 3px 0 #241a16,
+                0 0 16px rgba(0,0,0,0.6),
+                0 0 22px rgba(231, 176, 116, 0.5),
+                0 0 34px rgba(197, 122, 68, 0.45);
+            -webkit-text-stroke: 2px rgba(30, 20, 16, 0.85);
+            animation: titleGlow 4s ease-in-out infinite;
+        }
+
+        .hero-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            color: #d54a3f;
+            text-shadow: 1px 1px 0 rgba(42, 31, 26, 0.8);
+        }
+
+        .btn-reserve {
+            display: inline-block;
+            padding: 15px 40px;
+            background: var(--color-primary);
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 2px solid rgba(255,255,255,0.6);
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(217, 106, 58, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-reserve:hover {
+            background: transparent;
+            color: var(--color-accent);
+            transform: translateY(-3px);
+            border-color: var(--color-accent);
+        }
+
+        .btn-reserve::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+
+        .btn-reserve:hover::after {
+            left: 120%;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes floatHero {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes badgeSwing {
+            0%, 100% { transform: rotate(15deg); }
+            50% { transform: rotate(11deg); }
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                text-shadow:
+                    3px 3px 0 #2a1f1a,
+                    0 0 14px rgba(231, 176, 116, 0.35),
+                    0 0 26px rgba(197, 122, 68, 0.35);
+            }
+            50% {
+                text-shadow:
+                    3px 3px 0 #2a1f1a,
+                    0 0 22px rgba(231, 176, 116, 0.6),
+                    0 0 38px rgba(197, 122, 68, 0.55);
+            }
+        }
+
+
+        .floating-scissors {
+            position: fixed;
+            top: 15%;
+            left: -10%;
+            font-size: 3rem;
+            color: rgba(242, 214, 177, 0.9);
+            text-shadow: 2px 2px 0 rgba(42, 31, 26, 0.7);
+            z-index: 900;
+            animation: scissorsFloat 18s linear infinite;
+        }
+
+        .floating-scissors a {
+            color: inherit;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(42, 31, 26, 0.6);
+            padding: 0.6rem 1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(242, 214, 177, 0.5);
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .floating-scissors span {
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .floating-scissors a:hover {
+            background: var(--color-primary);
+            color: var(--color-white);
+            transform: scale(1.05);
+        }
+
+        .floating-scissors i {
+            display: inline-block;
+            animation: scissorsSnip 1.6s ease-in-out infinite;
+        }
+
+        @keyframes scissorsFloat {
+            0% { transform: translateX(0) translateY(0) rotate(8deg); }
+            50% { transform: translateX(60vw) translateY(8vh) rotate(-6deg); }
+            100% { transform: translateX(120vw) translateY(-4vh) rotate(10deg); }
+        }
+
+        @keyframes scissorsSnip {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(18deg) scale(1.06); }
+        }
+
+        /* * SECTIONS COMMON
+         */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-en-bold);
+            font-size: 3rem;
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            text-shadow: 2px 2px 0 rgba(242, 214, 177, 0.7);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 3px;
+            background: var(--color-primary);
+            margin: 10px auto 0;
+            border-radius: 5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #6d5f54;
+            font-size: 0.9rem;
+        }
+
+        /* * ABOUT
+         */
+        #about {
+            background: repeating-linear-gradient(
+                115deg,
+                #e7b074 0px,
+                #e7b074 26px,
+                #c57a44 26px,
+                #c57a44 52px
+            );
+        }
+
+        #about .section-title,
+        #about .section-subtitle {
+            color: #2a1f1a;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.6);
+        }
+
+        #about .section-subtitle {
+            opacity: 0.9;
+        }
+
+        .about-text {
+            background: rgba(255, 249, 241, 0.9);
+            border: 2px solid rgba(42, 31, 26, 0.2);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .about-text,
+        .about-text h3,
+        .about-text p {
+            color: #2a1f1a;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 15px 15px 30px rgba(0,0,0,0.25);
+        }
+
+        /* 看板のようなバッジ */
+        .since-badge {
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            background: #d54a3f;
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: var(--font-en-script);
+            font-size: 1.2rem;
+            line-height: 1.1;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+            transform: rotate(15deg);
+            text-shadow: 1px 1px 0 rgba(42, 31, 26, 0.6);
+            animation: badgeSwing 6s ease-in-out infinite;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid var(--color-accent);
+            padding-left: 15px;
+        }
+
+        /* * MENU (Card Style)
+         */
+        .menu-section {
+            background-color: #efe2d0;
+            position: relative;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-card {
+            background: var(--color-white);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #e3c9a7;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--color-primary);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+        }
+
+        /* カードの上の斜めストライプ装飾 */
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), transparent);
+        }
+
+        .menu-title {
+            font-family: var(--font-en-bold);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-dark);
+        }
+
+        .menu-jp {
+            font-size: 0.9rem;
+            color: #7d6a5b;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .menu-price {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            font-weight: bold;
+            text-align: right;
+            font-family: var(--font-en-script);
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px dashed #d7bfa3;
+        }
+
+        /* * STAFF
+         */
+        .staff-section {
+            background: linear-gradient(180deg, #f7ede0 0%, #efdbc5 100%);
+        }
+
+        .staff-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .staff-card {
+            background: var(--color-white);
+            border: 2px solid #e3c9a7;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+        }
+
+        .staff-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background: #efe2d0;
+        }
+
+        .staff-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .staff-body {
+            padding: 1.6rem;
+        }
+
+        .staff-role {
+            font-size: 0.85rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .staff-name {
+            font-size: 1.4rem;
+            margin: 0.5rem 0 0.3rem;
+            color: var(--color-dark);
+        }
+
+        .staff-meta {
+            font-size: 0.85rem;
+            color: #7a6b5f;
+            margin-bottom: 0.8rem;
+        }
+
+        .staff-desc {
+            font-size: 0.9rem;
+            color: #3f332b;
+            line-height: 1.6;
+        }
+
+        /* * STYLE
+         */
+        .style-section {
+            background: linear-gradient(180deg, #f7efe5 0%, #ead3bb 100%);
+        }
+
+        .style-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .style-card {
+            background: var(--color-white);
+            border: 2px solid #e3c9a7;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 16px 30px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .style-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px rgba(0,0,0,0.18);
+        }
+
+        .style-photo {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .style-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .style-photo::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(135deg, rgba(255,255,255,0.12) 0 12px, rgba(0,0,0,0.08) 12px 24px);
+            mix-blend-mode: overlay;
+        }
+
+        .style-1 { background: linear-gradient(135deg, #c07b4e, #6b3c2a); }
+        .style-2 { background: linear-gradient(135deg, #b65f3a, #2a1f1a); }
+        .style-3 { background: linear-gradient(135deg, #f0c092, #c46a3a); }
+        .style-4 { background: linear-gradient(135deg, #9b5a3c, #3a2a22); }
+        .style-5 { background: linear-gradient(135deg, #d19166, #7a4431); }
+        .style-6 { background: linear-gradient(135deg, #e2b080, #a45935); }
+
+        .style-body {
+            padding: 1.6rem;
+        }
+
+        .style-tag {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+        }
+
+        .style-name {
+            font-size: 1.3rem;
+            margin: 0.8rem 0 0.4rem;
+            color: var(--color-dark);
+        }
+
+        .style-desc {
+            font-size: 0.9rem;
+            color: #4b3d35;
+        }
+
+        .style-cta {
+            max-width: 1000px;
+            margin: 4rem auto 0;
+            padding: 2.5rem;
+            background: #2a1f1a;
+            color: var(--color-white);
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .style-cta h3 {
+            font-family: var(--font-en-bold);
+            font-size: 1.8rem;
+        }
+
+        .style-cta a {
+            background: var(--color-primary);
+            color: var(--color-white);
+            text-decoration: none;
+            padding: 0.9rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        /* * REVIEWS
+         */
+        .reviews-section {
+            background: #efe2d0;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--color-white);
+            border: 2px solid #e3c9a7;
+            border-radius: 14px;
+            padding: 1.8rem;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+        }
+
+        .review-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-name {
+            font-weight: 700;
+            color: var(--color-dark);
+        }
+
+        .review-stars {
+            color: var(--color-primary);
+            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: #4b3d35;
+            line-height: 1.7;
+        }
+
+        .review-tag {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.75rem;
+            color: #7a6b5f;
+            border-left: 3px solid var(--color-primary);
+            padding-left: 0.6rem;
+        }
+
+        /* * INFO / ACCESS
+         */
+        .info-section {
+            background: var(--color-dark);
+            color: var(--color-white);
+            position: relative;
+        }
+
+        .info-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .info-detail h3 {
+            font-family: var(--font-en-bold);
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table th, .info-table td {
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: left;
+        }
+
+        .info-table th {
+            width: 100px;
+            color: #aaa;
+            font-weight: normal;
+        }
+
+        .map-frame {
+            width: 100%;
+            height: 300px;
+            background: #333;
+            border: 2px solid var(--color-primary);
+            /* 地図プレースホルダー */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+        }
+        
+        /* * FOOTER
+         */
+        footer {
+            background: #1a1512;
+            color: #666;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.8rem;
+            border-top: 3px solid var(--color-primary);
+        }
+
+        /* * RESPONSIVE
+         */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3.5rem; }
+            .about-container, .info-container { flex-direction: column; grid-template-columns: 1fr; }
+            nav { display: none; } /* 簡易的に非表示（本来はハンバーガーメニュー実装） */
+            .menu-toggle { display: block; color: white; }
+            .about-image { order: -1; }
+            .style-cta { text-align: center; justify-content: center; }
+        }
+
+        /* Scroll Animation Utility */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-content,
+            .since-badge,
+            .hero-title,
+            .fade-in,
+            .floating-scissors,
+            .floating-scissors i {
+                animation: none;
+            }
+            .btn-reserve::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-scissors">
+        <a href="https://beauty.rakuten.co.jp/s8000037187/" target="_blank" rel="noopener">
+            <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+            <span>予約</span>
+        </a>
+    </div>
+
+    <div class="loader">
+        <div class="barber-pole"></div>
+        <div class="loader-text">Loading...</div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span>Barber shop</span>cut in Shanze
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#menu">MENU</a></li>
+                <li><a href="#staff">STAFF</a></li>
+                <li><a href="#styles">STYLE</a></li>
+                <li><a href="#info">INFO</a></li>
+                <li><a href="#" class="btn-reserve" style="padding: 10px 20px; font-size: 0.8rem; background: var(--color-primary); color: white; border:none;">予約する</a></li>
+            </ul>
+        </nav>
+        <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-sub">Welcome to</span>
+            <h1 class="hero-title">cut in Shanze</h1>
+            <p class="hero-text">Barber Shop Since 2005</p>
+            <a href="https://beauty.rakuten.co.jp/s8000037187/" target="_blank" class="btn-reserve">ネット予約はこちら</a>
+        </div>
+        <div class="hero-decoration"></div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">CONCEPT</h2>
+        <p class="section-subtitle">私たちについて</p>
+        
+        <div class="about-container">
+            <div class="about-image fade-in">
+                <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stylish salon interior">
+                <div class="since-badge">
+                    Since<br>2005
+                </div>
+            </div>
+            <div class="about-text fade-in">
+                <h3>地元に愛される<br>温かい理容室を目指して</h3>
+                <p>
+                    沖縄・那覇の地で2005年にオープンして以来、
+                    「cut in Shanze（カットインシャンゼ）」は地域の皆様と共に歩んでまいりました。
+                    <br><br>
+                    お子様からご年配の方まで、男性も女性も気兼ねなく通えるアットホームな空間。
+                    クラシックなバーバースタイルから、最新のフェードカット、
+                    そして女性のためのシェービングエステまで。
+                    <br><br>
+                    確かな技術と、ほっと一息つける時間をご提供します。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <h2 class="section-title">MENU</h2>
+        <p class="section-subtitle">人気メニューのご紹介</p>
+
+        <div class="menu-grid">
+            <div class="menu-card fade-in">
+                <h3 class="menu-title">Standard Cut</h3>
+                <span class="menu-jp">メンズカット＋シェービング</span>
+                <div class="menu-price">¥4,300~</div>
+                <p class="menu-desc">
+                    カット、極上のシェービング、マッサージ、シャンプー・ブロー込。
+                    シャンゼの基本にして至高のコースです。
+                </p>
+            </div>
+
+            <div class="menu-card fade-in">
+                <h3 class="menu-title">Skin Fade</h3>
+                <span class="menu-jp">スキンフェード＋marbbシャンプー</span>
+                <div class="menu-price">¥4,800</div>
+                <p class="menu-desc">
+                    0mmからのグラデーションで清潔感ある男らしいスタイルに。
+                    話題のマイクロバブル（marbb）で頭皮もスッキリ。
+                </p>
+            </div>
+
+            <div class="menu-card fade-in">
+                <h3 class="menu-title">Ladies Shaving</h3>
+                <span class="menu-jp">レディースシェービング</span>
+                <div class="menu-price">¥3,500</div>
+                <p class="menu-desc">
+                    女性理容師による完全個室施術。産毛を剃ることで肌がトーンアップし、
+                    お化粧ノリが劇的に変わります。
+                </p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="#" class="btn-reserve" style="background: var(--color-dark); border-color: var(--color-dark);">全メニューを見る</a>
+        </div>
+    </section>
+
+    <section id="staff" class="staff-section">
+        <h2 class="section-title">STAFF</h2>
+        <p class="section-subtitle">スタッフ紹介</p>
+
+        <div class="staff-grid">
+            <article class="staff-card fade-in">
+                <div class="staff-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_600,h_600/v1693555905/stf0118739_01.jpg" alt="島袋 ヒロトシ">
+                </div>
+                <div class="staff-body">
+                    <p class="staff-role">オーナースタイリスト</p>
+                    <h3 class="staff-name">島袋 ヒロトシ</h3>
+                    <p class="staff-meta">歴27年 / 男性スタッフ</p>
+                    <p class="staff-desc">オーナースタイリストの島袋ヒロトシです</p>
+                </div>
+            </article>
+
+            <article class="staff-card fade-in">
+                <div class="staff-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_600,h_600/v1530606462/stf0118737_01.jpg" alt="安谷屋 里奈">
+                </div>
+                <div class="staff-body">
+                    <p class="staff-role">スタイリスト</p>
+                    <h3 class="staff-name">安谷屋 里奈</h3>
+                    <p class="staff-meta">女性スタッフ</p>
+                    <p class="staff-desc">急用でお休みをいただく場合があり電話での予約をオススメします</p>
+                </div>
+            </article>
+
+            <article class="staff-card fade-in">
+                <div class="staff-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_600,h_600/v1693545982/stf0118738_01.jpg" alt="當山 鈴奈">
+                </div>
+                <div class="staff-body">
+                    <p class="staff-role">スタイリスト</p>
+                    <h3 class="staff-name">當山 鈴奈</h3>
+                    <p class="staff-meta">女性スタッフ</p>
+                    <p class="staff-desc">宜しくお願いします☆彡</p>
+                </div>
+            </article>
+
+            <article class="staff-card fade-in">
+                <div class="staff-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_600,h_600/v1693550578/stf0220142_01.jpg" alt="石井 大稀">
+                </div>
+                <div class="staff-body">
+                    <p class="staff-role">jrスタイリスト・アシスタント</p>
+                    <h3 class="staff-name">石井 大稀</h3>
+                    <p class="staff-meta">男性スタッフ</p>
+                    <p class="staff-desc">高校生以下メインです！！</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="styles" class="style-section">
+        <h2 class="section-title">STYLE</h2>
+        <p class="section-subtitle">おすすめヘアスタイル</p>
+
+        <div class="style-grid">
+            <article class="style-card fade-in">
+                <div class="style-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_300,h_300/v1727238856/stl_37187_66f392c627c43_01.jpg" alt="クラシック・スキンフェード">
+                </div>
+                <div class="style-body">
+                    <span class="style-tag">Fade</span>
+                    <h3 class="style-name">クラシック・スキンフェード</h3>
+                    <p class="style-desc">シャープなラインと清潔感を両立。ビジネスにも映える王道フェード。</p>
+                </div>
+            </article>
+
+            <article class="style-card fade-in">
+                <div class="style-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_300,h_300/v1714038937/stl_37187_662a28958b69b_01.jpg" alt="バーバー・ポンパドール">
+                </div>
+                <div class="style-body">
+                    <span class="style-tag">Barber</span>
+                    <h3 class="style-name">バーバー・ポンパドール</h3>
+                    <p class="style-desc">トップに高さを出して立体感を演出。大人の男らしさを引き出します。</p>
+                </div>
+            </article>
+
+            <article class="style-card fade-in">
+                <div class="style-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_300,h_300/v1713317891/stl_37187_661f28017346c_01.jpg" alt="ナチュラル・ショート">
+                </div>
+                <div class="style-body">
+                    <span class="style-tag">Short</span>
+                    <h3 class="style-name">ナチュラル・ショート</h3>
+                    <p class="style-desc">柔らかな毛流れで爽やかに。朝のセットも簡単です。</p>
+                </div>
+            </article>
+
+            <article class="style-card fade-in">
+                <div class="style-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_300,h_300/v1693889605/stl_37187_64f6b441e0bef_01.jpg" alt="ニュアンス・パーマ">
+                </div>
+                <div class="style-body">
+                    <span class="style-tag">Perm</span>
+                    <h3 class="style-name">ニュアンス・パーマ</h3>
+                    <p class="style-desc">動きのあるカールで雰囲気をチェンジ。イベントにもおすすめ。</p>
+                </div>
+            </article>
+
+            <article class="style-card fade-in">
+                <div class="style-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_300,h_300/v1693888922/stl_37187_64f6b19509910_01.jpg" alt="クラシック・サイドパート">
+                </div>
+                <div class="style-body">
+                    <span class="style-tag">Classic</span>
+                    <h3 class="style-name">クラシック・サイドパート</h3>
+                    <p class="style-desc">分け目を活かした端正なスタイル。スーツに相性抜群。</p>
+                </div>
+            </article>
+
+            <article class="style-card fade-in">
+                <div class="style-photo">
+                    <img src="https://cloudinary-a.akamaihd.net/vivivi/image/upload/t_beauty,f_auto,dpr_2.0,q_auto:good/c_fill,g_face,w_300,h_300/v1693622212/stl_37187_64f29fc25c125_01.jpg" alt="シャドウ・フェード">
+                </div>
+                <div class="style-body">
+                    <span class="style-tag">Trend</span>
+                    <h3 class="style-name">シャドウ・フェード</h3>
+                    <p class="style-desc">グラデーションを自然に。柔らかい印象で初めての方にも。</p>
+                </div>
+            </article>
+        </div>
+
+        <div class="style-cta fade-in">
+            <div>
+                <h3>スタイル相談もお気軽に</h3>
+                <p>髪質・クセ・ライフスタイルに合わせてご提案します。</p>
+            </div>
+            <a href="https://beauty.rakuten.co.jp/s8000037187/" target="_blank" rel="noopener">ネット予約はこちら</a>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+        <h2 class="section-title">REVIEWS</h2>
+        <p class="section-subtitle">お客様の口コミ</p>
+
+        <div class="reviews-grid">
+            <article class="review-card fade-in">
+                <div class="review-meta">
+                    <span class="review-name">30代男性</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text">フェードの仕上がりが最高でした。細かい要望も丁寧に聞いてくれて安心できます。</p>
+                <span class="review-tag">カット・シェービング</span>
+            </article>
+
+            <article class="review-card fade-in">
+                <div class="review-meta">
+                    <span class="review-name">20代女性</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text">レディースシェービングがとても気持ちよく、肌が明るくなりました。</p>
+                <span class="review-tag">レディースシェービング</span>
+            </article>
+
+            <article class="review-card fade-in">
+                <div class="review-meta">
+                    <span class="review-name">40代男性</span>
+                    <span class="review-stars">★★★★☆</span>
+                </div>
+                <p class="review-text">店内が落ち着いていてリラックスできました。セットのやり方も教えてもらえて助かりました。</p>
+                <span class="review-tag">カット</span>
+            </article>
+
+            <article class="review-card fade-in">
+                <div class="review-meta">
+                    <span class="review-name">高校生</span>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <p class="review-text">初めてのパーマでしたが、雰囲気が変わってすごく気に入っています。</p>
+                <span class="review-tag">パーマ</span>
+            </article>
+        </div>
+    </section>
+
+    <section id="info" class="info-section stripe-bg">
+        <div class="info-container">
+            <div class="info-detail fade-in">
+                <h3>INFORMATION</h3>
+                <table class="info-table">
+                    <tr>
+                        <th>店名</th>
+                        <td>cut in Shanze（カットインシャンゼ）</td>
+                    </tr>
+                    <tr>
+                        <th>住所</th>
+                        <td>沖縄県那覇市おもろまち4-12-1<br>リケンオキナワビル1F</td>
+                    </tr>
+                    <tr>
+                        <th>電話</th>
+                        <td>050-8890-7306</td>
+                    </tr>
+                    <tr>
+                        <th>営業時間</th>
+                        <td>9:30 - 19:00</td>
+                    </tr>
+                    <tr>
+                        <th>定休日</th>
+                        <td>毎週月曜、第3日曜、第1火曜</td>
+                    </tr>
+                </table>
+            </div>
+            <div class="map-area fade-in">
+                <h3>ACCESS</h3>
+                <div class="map-frame">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.3585642502755!2d127.69345607595568!3d26.217642689585675!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34e5697d7d8f5bc9%3A0x6b4e0b0e5e0e0e0e!2sCut%20in%20Shanze!5e0!3m2!1sja!2sjp!4v1680000000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2005 Cut in Shanze. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Loader Animation
+            const loader = document.querySelector('.loader');
+            setTimeout(() => {
+                loader.classList.add('hidden');
+                // Loaderが消えたら消去してDOMを軽くする
+                setTimeout(() => loader.style.display = 'none', 800);
+            }, 1500);
+
+            // 2. Scroll Header Effect
+            const header = document.querySelector('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // 3. Fade In Animation on Scroll
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
